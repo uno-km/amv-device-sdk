@@ -4,7 +4,7 @@
 Runtime guard for GPU-requiring features.
 
 Every termux-* package runs on the CPU by itself. GPU execution is provided by
-``ameva-runtime`` (AMUDA). When a GPU run is requested and the runtime is missing
+``amv-runtime`` (AMUDA). When a GPU run is requested and the runtime is missing
 or too old, the process must stop with an explicit error that explains how to
 install it. It must not continue on the CPU without telling the user.
 
@@ -23,9 +23,9 @@ RUNTIME_REQUIRED_CODE = "AMU_ERR_RUNTIME_REQUIRED"
 # Exit status used by command-line entry points (sysexits EX_UNAVAILABLE).
 RUNTIME_REQUIRED_EXIT_CODE = 69
 DEFAULT_MIN_VERSION = "2.0.0"
-RUNTIME_PYPI_NAME = "ameva-runtime"
-RUNTIME_NPM_NAME = "@ameva/runtime"
-RUNTIME_RELEASES_URL = "https://github.com/uno-km/ameva-runtime-releases"
+RUNTIME_PYPI_NAME = "amv-runtime"
+RUNTIME_NPM_NAME = "amv-runtime"
+RUNTIME_RELEASES_URL = "https://github.com/uno-km/amv-runtime-releases"
 
 
 def parse_version(text: str) -> Tuple[int, ...]:
@@ -40,7 +40,7 @@ def parse_version(text: str) -> Tuple[int, ...]:
 
 
 def installed_runtime_version() -> Optional[str]:
-    """Return the installed ameva-runtime version string, or None when it is not importable."""
+    """Return the installed amv-runtime version string, or None when it is not importable."""
     try:
         if importlib.util.find_spec("ameva_runtime") is None:
             return None
@@ -55,19 +55,19 @@ def runtime_required_message(component: str, feature: str, min_version: str,
                              found: Optional[str]) -> str:
     """Build the user-facing explanation. Plain ASCII so that every terminal renders it."""
     if found is None:
-        state = "ameva-runtime is not installed."
+        state = "amv-runtime is not installed."
     elif found == "unknown":
-        state = "ameva-runtime is installed but its version could not be read (need >= %s)." % min_version
+        state = "amv-runtime is installed but its version could not be read (need >= %s)." % min_version
     else:
-        state = "ameva-runtime %s is installed, but >= %s is required." % (found, min_version)
+        state = "amv-runtime %s is installed, but >= %s is required." % (found, min_version)
     return (
         "[{code}] {component}: '{feature}' needs the AMEVA GPU runtime.\n"
         "{state}\n"
         "Nothing was run, and no CPU fallback was used.\n"
         "\n"
-        "What is AMUDA / ameva-runtime:\n"
+        "What is AMUDA / amv-runtime:\n"
         "  AMUDA is AMEVA's GPU compute layer for Android phones (Vulkan and OpenCL on\n"
-        "  Adreno and Mali GPUs). It ships inside ameva-runtime and runs the model kernels\n"
+        "  Adreno and Mali GPUs). It ships inside amv-runtime and runs the model kernels\n"
         "  on the phone's GPU. Without it this tool can only run on the CPU.\n"
         "\n"
         "Install:\n"
@@ -82,7 +82,7 @@ def runtime_required_message(component: str, feature: str, min_version: str,
 
 
 class AmevaRuntimeRequiredError(RuntimeError):
-    """Raised when a GPU feature is requested and ameva-runtime is missing or too old."""
+    """Raised when a GPU feature is requested and amv-runtime is missing or too old."""
 
     code = RUNTIME_REQUIRED_CODE
 

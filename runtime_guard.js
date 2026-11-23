@@ -5,12 +5,12 @@
 /**
  * Runtime guard for GPU-requiring features (Node.js counterpart of ameva_device.runtime_guard).
  *
- * GPU execution is provided by ameva-runtime (AMUDA). When a GPU run is requested and the
+ * GPU execution is provided by amv-runtime (AMUDA). When a GPU run is requested and the
  * runtime is missing or too old, the process must stop with an explicit error that explains
  * how to install it. It must not continue on the CPU without telling the user.
  *
- * Detection checks that the npm package (@ameva/runtime) or the Python package
- * (ameva-runtime) is installed at the requested version. It does not prove that a GPU
+ * Detection checks that the npm package (amv-runtime, or @ameva/runtime up to 2.8.1) or the Python package
+ * (amv-runtime) is installed at the requested version. It does not prove that a GPU
  * device works; use `ameva-run doctor` for that.
  */
 
@@ -24,9 +24,10 @@ const RUNTIME_REQUIRED_CODE = 'AMU_ERR_RUNTIME_REQUIRED';
 // Exit status used by command-line entry points (sysexits EX_UNAVAILABLE).
 const RUNTIME_REQUIRED_EXIT_CODE = 69;
 const DEFAULT_MIN_VERSION = '2.0.0';
-const RUNTIME_PYPI_NAME = 'ameva-runtime';
-const RUNTIME_NPM_NAME = '@ameva/runtime';
-const RUNTIME_RELEASES_URL = 'https://github.com/uno-km/ameva-runtime-releases';
+const RUNTIME_PYPI_NAME = 'amv-runtime';
+const RUNTIME_NPM_NAME = 'amv-runtime';
+const RUNTIME_NPM_LEGACY_NAME = '@ameva/runtime'; // 2.8.1 and earlier
+const RUNTIME_RELEASES_URL = 'https://github.com/uno-km/amv-runtime-releases';
 
 /** Leading numeric components of a version string: '2.8.1rc1' -> [2, 8, 1]. */
 function parseVersion(text) {
@@ -58,15 +59,19 @@ function npmRuntimeVersion() {
       { encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'] });
     if (res.status === 0 && res.stdout.trim()) globalRoots.push(res.stdout.trim());
   } catch (_) { /* npm not available */ }
-  try {
-    const manifest = require.resolve(RUNTIME_NPM_NAME + '/package.json', { paths: searchRoots });
-    return String(JSON.parse(fs.readFileSync(manifest, 'utf8')).version || 'unknown');
-  } catch (_) { /* not resolvable from the local tree */ }
-  for (const root of globalRoots) {
-    const manifest = path.join(root, '@ameva', 'runtime', 'package.json');
+  for (const name of [RUNTIME_NPM_NAME, RUNTIME_NPM_LEGACY_NAME]) {
     try {
+      const manifest = require.resolve(name + '/package.json', { paths: searchRoots });
       return String(JSON.parse(fs.readFileSync(manifest, 'utf8')).version || 'unknown');
-    } catch (_) { /* try next root */ }
+    } catch (_) { /* not resolvable from the local tree */ }
+  }
+  for (const root of globalRoots) {
+    for (const name of [RUNTIME_NPM_NAME, RUNTIME_NPM_LEGACY_NAME]) {
+      const manifest = path.join(root, ...name.split('/'), 'package.json');
+      try {
+        return String(JSON.parse(fs.readFileSync(manifest, 'utf8')).version || 'unknown');
+      } catch (_) { /* try next root */ }
+    }
   }
   return null;
 }
@@ -92,17 +97,17 @@ function installedRuntimeVersion() {
 
 function runtimeRequiredMessage(component, feature, minVersion, found) {
   let state;
-  if (found === null) state = 'ameva-runtime is not installed.';
-  else if (found === 'unknown') state = `ameva-runtime is installed but its version could not be read (need >= ${minVersion}).`;
-  else state = `ameva-runtime ${found} is installed, but >= ${minVersion} is required.`;
+  if (found === null) state = 'amv-runtime is not installed.';
+  else if (found === 'unknown') state = `amv-runtime is installed but its version could not be read (need >= ${minVersion}).`;
+  else state = `amv-runtime ${found} is installed, but >= ${minVersion} is required.`;
   return [
     `[${RUNTIME_REQUIRED_CODE}] ${component}: '${feature}' needs the AMEVA GPU runtime.`,
     state,
     'Nothing was run, and no CPU fallback was used.',
     '',
-    'What is AMUDA / ameva-runtime:',
+    'What is AMUDA / amv-runtime:',
     "  AMUDA is AMEVA's GPU compute layer for Android phones (Vulkan and OpenCL on",
-    '  Adreno and Mali GPUs). It ships inside ameva-runtime and runs the model kernels',
+    '  Adreno and Mali GPUs). It ships inside amv-runtime and runs the model kernels',
     "  on the phone's GPU. Without it this tool can only run on the CPU.",
     '',
     'Install:',

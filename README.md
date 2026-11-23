@@ -1,4 +1,4 @@
-# ameva-device-sdk
+# amv-device-sdk
 
 > Authoritative on-device telemetry, capability probing, and shared storage foundation for the AMEVA & Android Termux ecosystem.
 
@@ -10,7 +10,7 @@
 
 ## Architecture & Purpose
 
-`ameva-device-sdk` serves as the Single Source of Truth (SSOT) foundation across all submodules in the `uno-km/termux` and `uno-km/ameva` ecosystems (including `termux-llamacpp`, `termux-vision`, `termux-diffusion`, `termux-tts`, `termux-stt`, `termux-bitnet`, and `termux-playwright`).
+`amv-device-sdk` serves as the Single Source of Truth (SSOT) foundation across all submodules in the `uno-km/termux` and `uno-km/ameva` ecosystems (including `termux-llamacpp`, `termux-vision`, `termux-diffusion`, `termux-tts`, `termux-stt`, `termux-bitnet`, and `termux-playwright`).
 
 It eliminates cross-project fragmentation (AST drift) by unifying:
 1. **Environment Diagnostics**: Authoritative `is_termux()`, `is_android()`, `is_proot()`.
@@ -24,14 +24,14 @@ It eliminates cross-project fragmentation (AST drift) by unifying:
 
 ### Python
 ```bash
-pip install ./ameva-device-sdk
+pip install amv-device-sdk
 # or within editable development mode:
 pip install -e ./dev/ameva/ameva-device-sdk
 ```
 
 ### Node.js
 ```bash
-npm install ./ameva-device-sdk
+npm install amv-device-sdk
 # or link locally:
 npm link ./dev/ameva/ameva-device-sdk
 ```
@@ -62,7 +62,7 @@ is_valid = dev.verify_file_sha256("model.bin", "e3b0c44298fc1c149afbf4c8996fb924
 dev.atomic_replace("model.bin.tmp", "model.bin")
 ```
 
-### 2. JavaScript / TypeScript API (`const dev = require('ameva-device-sdk')`)
+### 2. JavaScript / TypeScript API (`const dev = require('amv-device-sdk')`)
 
 ```typescript
 import {
@@ -77,7 +77,7 @@ import {
   verifyFileSha256,
   verifyFileSha256Sync,
   atomicReplace,
-} from 'ameva-device-sdk';
+} from 'amv-device-sdk';
 
 // Hardware Telemetry
 const { totalMb, availableMb } = getMemoryInfo();
@@ -93,7 +93,7 @@ const valid = await verifyFileSha256('model.gguf', '<sha256_hash>');
 
 ### GPU runtime guard (0.2.0)
 
-The termux-* packages run on the CPU by themselves. GPU execution comes from `ameva-runtime`
+The termux-* packages run on the CPU by themselves. GPU execution comes from `amv-runtime`
 (AMUDA). Call the guard at the start of every code path that was asked to use the GPU. If the
 runtime is missing or too old, it stops with `AMU_ERR_RUNTIME_REQUIRED`, explains what AMUDA is,
 and prints how to install it. It never falls back to the CPU.
@@ -106,7 +106,7 @@ exit_if_runtime_missing("termux-bitnet", "GPU inference")  # CLI: message on std
 ```
 
 ```javascript
-const { requireAmevaRuntime, exitIfRuntimeMissing } = require('ameva-device-sdk');
+const { requireAmevaRuntime, exitIfRuntimeMissing } = require('amv-device-sdk');
 requireAmevaRuntime('termux-bitnet', 'GPU inference', { minVersion: '2.8.0' }); // throws AmevaRuntimeRequiredError
 exitIfRuntimeMissing('termux-bitnet', 'GPU inference'); // CLI: message on stderr, exit status 69
 ```

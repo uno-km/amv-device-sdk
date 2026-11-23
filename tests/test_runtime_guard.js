@@ -4,7 +4,7 @@
  */
 /**
  * Tests for the GPU runtime guard (Node.js). The installed runtime is simulated through
- * the probe option; no GPU and no real ameva-runtime are needed.
+ * the probe option; no GPU and no real amv-runtime are needed.
  */
 const assert = require('assert');
 const { spawnSync } = require('child_process');
@@ -24,10 +24,10 @@ assert.throws(() => dev.requireAmevaRuntime('termux-test', 'GPU inference', { pr
   assert.ok(err.message.startsWith('[AMU_ERR_RUNTIME_REQUIRED] termux-test:'));
   assert.ok(err.message.includes('not installed'));
   assert.ok(err.message.includes('no CPU fallback was used'));
-  assert.ok(err.message.includes('pip install "ameva-runtime>=2.0.0"'));
-  assert.ok(err.message.includes('npm install -g @ameva/runtime'));
+  assert.ok(err.message.includes('pip install "amv-runtime>=2.0.0"'));
+  assert.ok(err.message.includes('npm install -g amv-runtime'));
   assert.ok(err.message.includes('AMUDA'));
-  assert.ok(err.message.includes('https://github.com/uno-km/ameva-runtime-releases'));
+  assert.ok(err.message.includes('https://github.com/uno-km/amv-runtime-releases'));
   assert.ok(err.message.includes('--device cpu'));
   assert.ok(/^[\x00-\x7f]*$/.test(err.message), 'message must be ASCII');
   return true;

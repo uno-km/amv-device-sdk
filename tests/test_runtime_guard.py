@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 """
 Tests for the GPU runtime guard. The runtime is simulated through sys.modules and the
-installed-version probe; no GPU and no real ameva-runtime are needed.
+installed-version probe; no GPU and no real amv-runtime are needed.
 """
 import sys
 import types
@@ -45,10 +45,10 @@ def test_missing_runtime_raises_with_install_guidance(monkeypatch):
     assert text.startswith("[AMU_ERR_RUNTIME_REQUIRED] termux-test:")
     assert "not installed" in text
     assert "no CPU fallback was used" in text
-    assert "pip install \"ameva-runtime>=2.0.0\"" in text
-    assert "npm install -g @ameva/runtime" in text
+    assert "pip install \"amv-runtime>=2.0.0\"" in text
+    assert "npm install -g amv-runtime" in text
     assert "AMUDA" in text
-    assert "https://github.com/uno-km/ameva-runtime-releases" in text
+    assert "https://github.com/uno-km/amv-runtime-releases" in text
     assert "--device cpu" in text
 
 

@@ -1,6 +1,6 @@
 {
-  "name": "ameva-device-sdk",
-  "version": "0.2.0",
+  "name": "amv-device-sdk",
+  "version": "0.2.1",
   "description": "Authoritative On-Device Systems Foundation for AMEVA & Android Termux Ecosystem",
   "main": "index.js",
   "types": "index.d.ts",

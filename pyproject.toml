@@ -3,8 +3,8 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ameva-device-sdk"
-version = "0.2.0"
+name = "amv-device-sdk"
+version = "0.2.1"
 description = "Lightweight on-device hardware, environment, unified cache and storage foundation for Android Termux & ARM64"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -23,8 +23,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/uno-km/ameva-device-sdk"
-Repository = "https://github.com/uno-km/ameva-device-sdk"
+Homepage = "https://github.com/uno-km/amv-device-sdk"
+Repository = "https://github.com/uno-km/amv-device-sdk"
 
 [tool.setuptools.packages.find]
 where = ["src"]
