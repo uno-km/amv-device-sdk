@@ -4,6 +4,13 @@
   "description": "Authoritative On-Device Systems Foundation for AMEVA & Android Termux Ecosystem",
   "main": "index.js",
   "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "runtime_guard.js",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node tests/test_device.js && node tests/test_runtime_guard.js"
   },
@@ -19,6 +26,13 @@
   ],
   "author": "uno-km / AMEVA Systems Team",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uno-km/amv-device-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/uno-km/amv-device-sdk/issues"
+  },
   "engines": {
     "node": ">=16.0.0"
   }
