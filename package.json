@@ -12,7 +12,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node tests/test_device.js && node tests/test_runtime_guard.js"
+    "test": "node tests/test_device.js && node tests/test_runtime_guard.js && node tests/test_esm.mjs"
   },
   "keywords": [
     "termux",

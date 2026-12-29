@@ -317,11 +317,11 @@ function resolvePythonRuntime() {
   return 'python3';
 }
 
-const runtimeGuard = require('./runtime_guard');
-
+// Node finds the names for `import { ... }` by reading this list; it needs plain names.
+const { version } = require('./package.json');
 module.exports = {
-  ...runtimeGuard,
-  version: require('./package.json').version,
+  ...require('./runtime_guard'),
+  version,
   isTermux,
   isAndroid,
   isProot,
