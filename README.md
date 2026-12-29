@@ -16,7 +16,7 @@ It eliminates cross-project fragmentation (AST drift) by unifying:
 1. **Environment Diagnostics**: Authoritative `is_termux()`, `is_android()`, `is_proot()`.
 2. **Hardware Telemetry**: Direct `/proc/meminfo` RAM detection, ARM64 feature flags (`neon`, `fp16`, `dotprod`), Vulkan ICD discovery, and thermal/compute thread heuristics.
 3. **Storage & Verification**: Multi-tier directory resolution according to the *AMEVA Shared Storage Specification*, streaming SHA-256 integrity checks, and atomic file replacements.
-4. **Dual-Engine ABI**: 100% functional parity between Python (`ameva_device`) and Node.js (`ameva-device-sdk`).
+4. **Dual-Engine ABI**: 100% functional parity between Python (`ameva_device`) and Node.js (`amv-device-sdk`).
 
 ---
 

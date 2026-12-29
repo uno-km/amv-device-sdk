@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0 OR Commercial-License
  */
 /**
- * Unit tests for ameva-device-sdk Node.js implementation
+ * Unit tests for amv-device-sdk Node.js implementation
  */
 
 const assert = require('assert');
@@ -12,7 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const dev = require('../index');
 
-console.log('Running ameva-device-sdk Node.js test suite...');
+console.log('Running amv-device-sdk Node.js test suite...');
 
 // 1. Env check
 assert.strictEqual(dev.isAndroid(), dev.isTermux());

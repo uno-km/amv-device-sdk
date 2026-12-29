@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0 OR Commercial-License
  */
 /**
- * TypeScript definitions for ameva-device-sdk
+ * TypeScript definitions for amv-device-sdk
  */
 
 export interface MemoryInfo {

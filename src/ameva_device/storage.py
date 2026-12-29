@@ -209,7 +209,8 @@ def download_file_atomic(
     if user_agent:
         headers["User-Agent"] = user_agent
     else:
-        headers["User-Agent"] = "ameva-device-sdk/0.2.0 (Android; ARM64)"
+        from . import __version__
+        headers["User-Agent"] = f"amv-device-sdk/{__version__} (Android; ARM64)"
 
     downloaded = 0
     mode = "wb"

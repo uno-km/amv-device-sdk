@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 """
-AMEVA Device SDK (ameva-device-sdk)
+AMEVA Device SDK (amv-device-sdk)
 ==================================
 The Authoritative On-Device Systems Foundation for the AMEVA & uno-km Ecosystem.
 Open-Source under Apache-2.0.
@@ -31,7 +31,7 @@ from .runtime_guard import (
     require_ameva_runtime,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.2.2"
 
 __all__ = [
     "__version__",

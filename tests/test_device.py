@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 """
-Unit tests for ameva-device-sdk Python interface.
+Unit tests for amv-device-sdk Python interface.
 """
 import hashlib
 import sys
@@ -132,7 +132,7 @@ def test_download_file_atomic():
 
 
 if __name__ == "__main__":
-    print("Running ameva-device-sdk test suite...")
+    print("Running amv-device-sdk test suite...")
     test_env_equivalence()
     test_memory_info()
     test_cpu_features()

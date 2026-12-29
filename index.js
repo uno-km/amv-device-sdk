@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0 OR Commercial-License
  */
 /**
- * ameva-device-sdk
+ * amv-device-sdk
  * ================
  * Authoritative on-device telemetry and storage foundation for Node.js / JavaScript.
  * Open-Source under Apache-2.0.
@@ -321,7 +321,7 @@ const runtimeGuard = require('./runtime_guard');
 
 module.exports = {
   ...runtimeGuard,
-  version: '0.2.0',
+  version: require('./package.json').version,
   isTermux,
   isAndroid,
   isProot,
